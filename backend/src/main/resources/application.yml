@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: pollen
+  profiles:
+    default: demo
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/pollen}
+    username: ${DATABASE_USER:pollen}
+    password: ${DATABASE_PASSWORD:pollen}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: 8080
+  error:
+    include-message: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: Pollen
+    version: '@project.version@'
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+pollen:
+  demo-user-email: demo@pollen.dev
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}

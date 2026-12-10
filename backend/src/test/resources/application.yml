@@ -1,0 +1,9 @@
+# Les tests @WebMvcTest ne démarrent ni la base ni Flyway.
+spring:
+  profiles:
+    default: test
+
+pollen:
+  demo-user-email: demo@pollen.dev
+  cors:
+    allowed-origins: http://localhost:4200
